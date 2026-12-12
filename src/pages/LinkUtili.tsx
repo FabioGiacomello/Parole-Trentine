@@ -53,22 +53,24 @@ export default function LinkUtili() {
                 href={resource.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-full items-center gap-4 rounded-xl border border-border p-5 transition-colors hover:bg-muted/50"
+                className="flex h-full flex-col items-center gap-4 rounded-xl border border-border p-6 text-center transition-colors hover:bg-muted/50"
               >
-                <img
-                  src={resource.logo}
-                  alt=""
-                  width="32"
-                  height="32"
-                  className="h-8 w-8 shrink-0 object-contain"
-                />
-                <span className="min-w-0 flex-1">
+                <span className="flex h-16 w-16 items-center justify-center rounded-full border border-border bg-background">
+                  <img
+                    src={resource.logo}
+                    alt=""
+                    width="32"
+                    height="32"
+                    className="h-8 w-8 object-contain"
+                  />
+                </span>
+                <span className="min-w-0">
                   <span className="block font-semibold">{resource.name}</span>
                   <span className="mt-1 block text-sm text-muted-foreground">
                     {resource.description}
                   </span>
                 </span>
-                <ExternalLink className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                <ExternalLink className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
               </a>
             </li>
           ))}

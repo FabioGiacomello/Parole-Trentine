@@ -48,6 +48,6 @@ export function getAvailableSearchLetters(words: string[]): string[] {
   return [...new Set(
     words
       .map(word => normalizeSearchText(word.trim()).match(/^\p{L}/u)?.[0])
-      .filter((letter): letter is string => Boolean(letter))
+      .filter((letter): letter is string => Boolean(letter) && letter !== 'h' && letter !== 'k')
   )].sort((first, second) => first.localeCompare(second, 'it-IT'));
 }

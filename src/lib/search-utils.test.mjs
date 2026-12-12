@@ -14,7 +14,7 @@ test('normalizes accents and apostrophe variants for searches', () => {
 
 test('returns only letters that begin an available word', () => {
   assert.deepEqual(
-    getAvailableSearchLetters(['abadàr', 'Abito', 'S’CÈT', 'città', '  ', '123']),
+    getAvailableSearchLetters(['abadàr', 'Abito', 'S’CÈT', 'città', 'Hotel', 'Kasa', '  ', '123']),
     ['a', 'c', 's']
   );
 });

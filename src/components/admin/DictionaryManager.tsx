@@ -178,8 +178,10 @@ export function DictionaryManager() {
                         {entry.gender === 'maschile' ? 'm.' : entry.gender === 'femminile' ? 'f.' : 'n.'}
                       </Badge>
                     )}
-                    {entry.number === 'plurale' && (
-                      <Badge variant="outline" className="text-xs">pl.</Badge>
+                    {entry.number && (
+                      <Badge variant="outline" className="text-xs">
+                        {entry.number === 'singolare' ? 'sing.' : 'pl.'}
+                      </Badge>
                     )}
                   </div>
                   {entry.definition && (

@@ -1,19 +1,26 @@
 import { Layout } from '@/components/layout/Layout';
-import { Heart, Mic, MonitorSmartphone, PenLine, Users } from 'lucide-react';
+import { Heart, Languages, Lightbulb, Mic, MonitorSmartphone, Users } from 'lucide-react';
+import { usePageMetadata } from '@/hooks/usePageMetadata';
 
 const team = [
-  { role: 'Ideazione', name: 'Alfredo Gonella', icon: PenLine },
-  { role: 'Consulenza linguistica', name: 'Patrizia Cordin', icon: Users },
-  { role: 'Lettura degli audio', name: 'Paola Bortolameotti, Alberto Cosa, Giordano Dainese', icon: Mic },
+  { role: 'Ideazione', name: 'Alfredo Gonella', icon: Lightbulb },
+  { role: 'Consulenza linguistica', name: 'Patrizia Cordin', icon: Languages },
+  { role: 'Lettura degli audio', name: 'Paola Bortolameotti, Alberto Coser, Giordano Dainese', icon: Mic },
   { role: 'Collaborazione alla raccolta lessicale', name: 'Da completare', icon: Users },
   {
     role: 'Supporto informatico',
-    name: "Classe IV * dell'Istituto Tecnico Tecnologico Buonarroti di Trento, con la guida del professor Murtas",
+    name: "Classe IV dell'Istituto Tecnico Tecnologico Buonarroti di Trento, con la guida del professor Stefano Murtas",
     icon: MonitorSmartphone
   }
 ];
 
 export default function ChiSiamo() {
+  usePageMetadata(
+    'Chi siamo | e-Trentin',
+    'Scopri le persone che curano il dizionario del dialetto di Trento.',
+    '/chi-siamo'
+  );
+
   return (
     <Layout>
       <section className="bg-gradient-to-b from-muted/50 to-background py-16 md:py-20">

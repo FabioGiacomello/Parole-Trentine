@@ -54,6 +54,14 @@ Il suggerimento viene segnato come `rejected` e non viene pubblicato. Non viene 
 
 ---
 
+## Ricerca pubblica
+
+La ricerca nella Home non richiede gli accenti e riconosce le varianti più comuni dell'apostrofo. La grafia originale resta invariata nel dizionario.
+
+Il filtro per lettera mostra solo iniziali presenti nelle parole dialettali o italiane. Per filtrare una categoria, selezionarla e inviare la ricerca.
+
+---
+
 ## Tab Dizionario
 
 Permette di cercare, modificare ed eliminare le voci già pubblicate.
@@ -69,8 +77,10 @@ Cliccare l'icona matita su una voce per aprire l'editor. I campi modificabili so
 - Parola dialettale
 - Traduzione italiana
 - Categoria grammaticale
+- Genere e numero, per i sostantivi
 - Definizione
 - Esempi d'uso (uno per riga)
+- Audio della pronuncia
 
 Cliccare **Salva** per confermare le modifiche. Il campo `updated_at` viene aggiornato automaticamente dal trigger del database.
 

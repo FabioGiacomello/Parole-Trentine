@@ -70,7 +70,9 @@ export function WordCard({ entry, onClick }: WordCardProps) {
                 {entry.gender === 'maschile' ? 'm.' : entry.gender === 'femminile' ? 'f.' : 'n.'}
               </span>
             )}
-            {entry.number === 'plurale' && <span className="text-xs">pl.</span>}
+            {entry.number && (
+              <span className="text-xs">{entry.number === 'singolare' ? 'sing.' : 'pl.'}</span>
+            )}
           </div>
         </div>
         <ArrowRight className="h-5 w-5 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all flex-shrink-0" />

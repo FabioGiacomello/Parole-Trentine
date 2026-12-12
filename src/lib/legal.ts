@@ -5,7 +5,7 @@
  */
 export const LEGAL = {
   controllerName: '',
-  controllerAddress: '',
+  controllerAddress: 'Via U. Moggioli 16, 38121',
   controllerEmail: '',
   dpoContact: '',
   retentionSuggestionsMonths: 24,

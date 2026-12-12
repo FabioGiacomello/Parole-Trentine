@@ -1,12 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Instagram, Mail, MonitorSmartphone, Award } from 'lucide-react';
 
-const partnerLogos = [
-  { src: '/Partener/Logo_3LINLAB.jpeg', alt: '3LINLAB' },
-  { src: '/Partener/BILINGUALISM MATTERS.jpeg', alt: 'Bilingualism Matters' },
-  { src: '/Partener/images.png', alt: 'Partner' },
-];
-
 export function Footer() {
   return (
     <footer className="border-t border-border bg-muted/30">
@@ -14,9 +8,9 @@ export function Footer() {
         <div className="grid gap-8 md:grid-cols-3">
           {/* Brand */}
           <div className="space-y-4">
-            <div className="flex items-center gap-3">
+            <Link to="/" aria-label="e-Trentin, torna alla home" className="inline-flex">
               <img src="/logos/e-trentin.png" alt="e-Trentin" className="h-10 w-auto max-w-full object-contain" />
-            </div>
+            </Link>
             <p className="text-sm text-muted-foreground max-w-xs">
               Un progetto dedicato alla preservazione e diffusione del dialetto trentino.
             </p>
@@ -53,36 +47,34 @@ export function Footer() {
                 <Award className="h-4 w-4" />
                 Chi siamo
               </Link>
+              <Link to="/fonti" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                Fonti
+              </Link>
+              <Link to="/link" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                Link
+              </Link>
+              <Link to="/suggerisci" className="text-sm text-muted-foreground hover:text-foreground transition-colors flex items-center gap-2">
+                <Mail className="h-4 w-4" />
+                Scrivici
+              </Link>
             </nav>
           </div>
 
-          {/* Logos */}
           <div className="space-y-4">
-            <h4 className="font-display font-semibold">Partner</h4>
-            <div className="flex items-center gap-3 flex-wrap">
-              {partnerLogos.map((logo) => (
-                <div
-                  key={logo.src}
-                  className="flex h-16 w-16 items-center justify-center rounded-lg bg-white border border-border p-1.5"
-                >
-                  <img
-                    src={logo.src}
-                    alt={logo.alt}
-                    className="h-full w-full object-contain"
-                    onError={(e) => {
-                      (e.currentTarget as HTMLImageElement).style.display = 'none';
-                    }}
-                  />
-                </div>
-              ))}
-            </div>
+            <h4 className="font-display font-semibold">Contatti e informazioni</h4>
+            <p className="text-sm text-muted-foreground">
+              Consulta le fonti e le risorse collegate al progetto.
+            </p>
+            <Link to="/privacy" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+              Privacy e cookie
+            </Link>
           </div>
         </div>
 
         <div className="mt-12 pt-6 border-t border-border text-center text-sm text-muted-foreground">
-          <p>© {new Date().getFullYear()} Dizionario Trentino. Tutti i diritti riservati.</p>
+          <p>© {new Date().getFullYear()} e-Trentin. Tutti i diritti riservati.</p>
           <p className="mt-2">
-            <Link to="/privacy" className="underline hover:text-foreground">Privacy e cookie</Link>
+            <Link to="/" className="underline hover:text-foreground">Torna alla Home</Link>
           </p>
         </div>
       </div>

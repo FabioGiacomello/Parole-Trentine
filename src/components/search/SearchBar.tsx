@@ -21,6 +21,7 @@ import { cn } from '@/lib/utils';
 interface SearchBarProps {
   onSearch: (query: string, filters: SearchFilters, isLetterFilter?: boolean) => void;
   categories: GrammarCategory[];
+  availableLetters: string[];
   isLarge?: boolean;
 }
 
@@ -46,7 +47,7 @@ const directionLabels = {
   'italian-to-dialect': 'Italiano → Dialetto',
 };
 
-export function SearchBar({ onSearch, categories, isLarge = false }: SearchBarProps) {
+export function SearchBar({ onSearch, categories, availableLetters, isLarge = false }: SearchBarProps) {
   const [query, setQuery] = useState('');
   const [filters, setFilters] = useState<SearchFilters>({
     searchDirection: 'both',
@@ -82,7 +83,10 @@ export function SearchBar({ onSearch, categories, isLarge = false }: SearchBarPr
             )} />
             <Input
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setSelectedLetter('');
+              }}
               onKeyDown={handleKeyDown}
               placeholder="Cerca una parola in dialetto o italiano..."
               className={cn(
@@ -172,6 +176,7 @@ export function SearchBar({ onSearch, categories, isLarge = false }: SearchBarPr
             <PopoverContent className="w-56 p-2" align="start">
               <div className="grid gap-1">
                 <Button
+                  type="button"
                   variant={!filters.category ? "secondary" : "ghost"}
                   size="sm"
                   className="justify-start"
@@ -179,8 +184,11 @@ export function SearchBar({ onSearch, categories, isLarge = false }: SearchBarPr
                 >
                   Tutte le categorie
                 </Button>
-                {categories.map(cat => (
+                {[...categories].sort((first, second) =>
+                  categoryLabels[first].localeCompare(categoryLabels[second], 'it-IT')
+                ).map(cat => (
                   <Button
+                    type="button"
                     key={cat}
                     variant={filters.category === cat ? "secondary" : "ghost"}
                     size="sm"
@@ -207,9 +215,9 @@ export function SearchBar({ onSearch, categories, isLarge = false }: SearchBarPr
               <SelectValue placeholder="Ricerca per lettera" />
             </SelectTrigger>
             <SelectContent>
-              {'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map((letter) => (
+              {availableLetters.map((letter) => (
                 <SelectItem key={letter} value={letter.toLowerCase()}>
-                  {letter}
+                  {letter.toLocaleUpperCase('it-IT')}
                 </SelectItem>
               ))}
             </SelectContent>

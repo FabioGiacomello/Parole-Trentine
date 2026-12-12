@@ -3,13 +3,10 @@ import { Volume2, VolumeX, Loader2, X } from 'lucide-react';
 import { useAudioPlayer } from '@/hooks/useAudioPlayer';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { WordCard } from './WordCard';
 
 interface WordDetailProps {
   entry: DictionaryEntry;
-  similarWords: DictionaryEntry[];
   onClose: () => void;
-  onSelectSimilar: (entry: DictionaryEntry) => void;
 }
 
 const categoryLabels: Record<GrammarCategory, string> = {
@@ -28,7 +25,7 @@ const categoryLabels: Record<GrammarCategory, string> = {
   altro: 'Altro',
 };
 
-export function WordDetail({ entry, similarWords, onClose, onSelectSimilar }: WordDetailProps) {
+export function WordDetail({ entry, onClose }: WordDetailProps) {
   const { play: playAudio, status: audioStatus, available: hasAudio } = useAudioPlayer(entry.dialectWord, entry.audioUrl);
 
   return (
@@ -140,26 +137,6 @@ export function WordDetail({ entry, similarWords, onClose, onSelectSimilar }: Wo
             </section>
           )}
 
-          {/* Similar Words - AI Suggestions */}
-          {similarWords.length > 0 && (
-            <section>
-              <h3 className="font-display text-lg font-semibold mb-3 flex items-center gap-2">
-                <span>Parole simili</span>
-                <Badge variant="secondary" className="text-xs font-normal">
-                  Suggerite
-                </Badge>
-              </h3>
-              <div className="grid gap-3 sm:grid-cols-2">
-                {similarWords.slice(0, 4).map(similar => (
-                  <WordCard
-                    key={similar.id}
-                    entry={similar}
-                    onClick={() => onSelectSimilar(similar)}
-                  />
-                ))}
-              </div>
-            </section>
-          )}
         </div>
       </div>
     </div>

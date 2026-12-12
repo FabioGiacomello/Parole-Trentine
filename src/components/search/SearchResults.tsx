@@ -34,7 +34,7 @@ export function SearchResults({ results, query, onSelectWord }: SearchResultsPro
   return (
     <div className="space-y-4">
       <p className="text-sm text-muted-foreground">
-        {results.length} risultat{results.length === 1 ? 'o' : 'i'} per "{query}"
+        {results.length === 1 ? '1 risultato' : `${results.length} risultati`} per "{query}"
       </p>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {results.map((entry, index) => (

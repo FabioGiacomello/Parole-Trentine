@@ -11,6 +11,8 @@ import Auth from "./pages/Auth";
 import Admin from "./pages/Admin";
 import Suggerisci from "./pages/Suggerisci";
 import Privacy from "./pages/Privacy";
+import Fonti from "./pages/Fonti";
+import LinkUtili from "./pages/LinkUtili";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -27,6 +29,8 @@ const App = () => (
             <Route path="/chi-siamo" element={<ChiSiamo />} />
             <Route path="/cronologia" element={<Cronologia />} />
             <Route path="/suggerisci" element={<Suggerisci />} />
+            <Route path="/fonti" element={<Fonti />} />
+            <Route path="/link" element={<LinkUtili />} />
             <Route path="/auth" element={<Auth />} />
             <Route path="/admin" element={<Admin />} />
             <Route path="/privacy" element={<Privacy />} />

@@ -9,10 +9,11 @@ import { useSearchHistory } from '@/hooks/useSearchHistory';
 import { useWordViews } from '@/hooks/useWordViews';
 import { DictionaryEntry, SearchFilters } from '@/types/dictionary';
 import { Book, Sigma, Sparkles, Users, Volume2 } from 'lucide-react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
+import { usePageMetadata } from '@/hooks/usePageMetadata';
 
 export default function Index() {
-  const { entries, search, getSimilarWords, categories, totalCount, loading } = useDictionary();
+  const { entries, search, categories, availableLetters, totalCount, loading } = useDictionary();
   const { addToHistory } = useSearchHistory();
   const { incrementWordView, getMostViewedWords } = useWordViews();
   const [searchParams] = useSearchParams();
@@ -20,6 +21,11 @@ export default function Index() {
   const [currentQuery, setCurrentQuery] = useState('');
   const [selectedWord, setSelectedWord] = useState<DictionaryEntry | null>(null);
   const [hasSearched, setHasSearched] = useState(false);
+  usePageMetadata(
+    'e-Trentin | Dizionario del dialetto di Trento',
+    'Cerca le parole del dialetto di Trento senza conoscere l’accento. Consulta definizioni, esempi e pronunce audio.',
+    '/'
+  );
 
   const categoryCounts = useMemo(() => {
     const counts = entries.reduce<Record<string, number>>((acc, entry) => {
@@ -33,7 +39,7 @@ export default function Index() {
       { label: 'Aggettivi', value: counts.aggettivo ?? 0 },
       { label: 'Avverbi', value: counts.avverbio ?? 0 },
       { label: 'Locuzioni', value: counts.locuzione ?? 0 },
-    ];
+    ].sort((first, second) => first.label.localeCompare(second.label, 'it-IT'));
   }, [entries]);
 
   const wordOfTheDay = useMemo(() => {
@@ -87,17 +93,20 @@ export default function Index() {
     {
       icon: Book,
       title: 'Dizionario completo',
-      description: 'Migliaia di vocaboli con definizioni dettagliate e esempi d\'uso.'
+      description: 'Cerca vocaboli, definizioni, categorie ed esempi d’uso.',
+      href: '/#ricerca',
     },
     {
       icon: Volume2,
       title: 'Pronuncia audio',
-      description: 'Ascolta la pronuncia corretta di ogni parola dialettale.'
+      description: 'Apri una parola e ascolta gli audio disponibili.',
+      href: '/#ricerca',
     },
     {
       icon: Users,
       title: 'Contributi della comunità',
-      description: 'Aiutaci ad arricchire il dizionario con le tue segnalazioni.'
+      description: 'Proponi nuovi vocaboli o correzioni.',
+      href: '/suggerisci',
     }
   ];
 
@@ -106,28 +115,26 @@ export default function Index() {
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-to-b from-muted/50 to-background py-16 md:py-24">
         <div className="container relative">
-          <div className="max-w-3xl mx-auto text-center mb-10 animate-fade-in">
-            <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold mb-4">
-              <span className="text-gradient">Dizionario</span>
+          <div className="max-w-3xl mx-auto text-center mb-8 animate-fade-in">
+            <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+              <span>Dizionario</span>
               <br />
-              <span className="text-foreground">e-Trentin</span>
+              <span className="text-foreground tracking-tight">e-Trentin</span>
             </h1>
-            <p className="text-lg md:text-xl text-muted-foreground max-w-xl mx-auto">
-              Dizionario del dialetto di Trento online.
-              Ricerca bidirezionale rapida tra dialetto e italiano.
-            </p>
-            <p className="text-sm text-muted-foreground mt-4">
-              {loading ? 'Caricamento vocabolario...' : `${totalCount} vocaboli nel dizionario`}
-            </p>
           </div>
 
-          <div className="animate-slide-up" style={{ animationDelay: '0.1s' }}>
+          <div id="ricerca" className="animate-slide-up scroll-mt-24" style={{ animationDelay: '0.1s' }}>
             <SearchBar 
               onSearch={handleSearch} 
               categories={categories}
+              availableLetters={availableLetters}
               isLarge={!hasSearched}
             />
           </div>
+          <p className="text-center text-sm text-muted-foreground mt-4">
+            Ricerca bidirezionale tra dialetto e italiano.
+            {' '}{loading ? 'Caricamento vocabolario...' : `${totalCount} vocaboli nel dizionario`}
+          </p>
         </div>
       </section>
 
@@ -150,12 +157,16 @@ export default function Index() {
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary text-primary-foreground mb-4">
                   <feature.icon className="h-6 w-6" />
                 </div>
-                <h3 className="font-display text-lg font-semibold mb-2">
-                  {feature.title}
-                </h3>
+                <h3 className="font-display text-lg font-semibold mb-2">{feature.title}</h3>
                 <p className="text-sm text-muted-foreground">
                   {feature.description}
                 </p>
+                <Link
+                  to={feature.href}
+                  className="mt-4 inline-flex text-sm font-medium text-primary hover:underline"
+                >
+                  {feature.title === 'Contributi della comunità' ? 'Scrivici' : 'Apri'}
+                </Link>
               </div>
             ))}
           </div>
@@ -228,15 +239,16 @@ export default function Index() {
             </p>
           )}
         </div>
+        <p className="mt-4 text-center text-sm">
+          <Link to="/cronologia" className="text-primary hover:underline">Consulta le parole cercate</Link>
+        </p>
       </section>
 
       {/* Word Detail Modal */}
       {selectedWord && (
         <WordDetail
           entry={selectedWord}
-          similarWords={getSimilarWords(selectedWord)}
           onClose={handleCloseDetail}
-          onSelectSimilar={handleSelectWord}
         />
       )}
     </Layout>

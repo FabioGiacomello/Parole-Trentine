@@ -1,5 +1,3 @@
-import { useEffect, useRef, useState } from 'react';
-import { useLocation } from 'react-router-dom';
 import { Layout } from '@/components/layout/Layout';
 import { Button } from '@/components/ui/button';
 import {
@@ -8,86 +6,35 @@ import {
   ListChecks,
   Search,
   Settings,
-  ExternalLink,
   Sparkles,
-  Award,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { usePageMetadata } from '@/hooks/usePageMetadata';
 
-const secondarySections = [
-  {
-    title: 'Indicazioni per la ricerca',
-    description:
-      "La ricerca supporta modalità bidirezionale (dialetto/italiano), filtri grammaticali e consultazione per lettera dell'alfabeto.",
-    icon: Search,
-  },
-  {
-    title: 'Abbreviazioni',
-    description:
-      'Le categorie grammaticali sono consultabili in forma abbreviata (ad esempio: sm, sf, np, vb, avv) e in forma estesa.',
-    icon: Info,
-  },
+const abbreviations = [
+  ['agg', 'aggettivo'],
+  ['avv', 'avverbio'],
+  ['cong', 'congiunzione'],
+  ['es', 'esempio'],
+  ['escl', 'esclamazione'],
+  ['int', 'interiezione'],
+  ['loc', 'locuzione'],
+  ['np', 'nome proprio'],
+  ['num', 'numero'],
+  ['prep', 'preposizione'],
+  ['sf', 'sostantivo femminile'],
+  ['sfpl', 'sostantivo femminile plurale'],
+  ['sm', 'sostantivo maschile'],
+  ['smpl', 'sostantivo maschile plurale'],
+  ['vb', 'verbo'],
 ];
-
-const sources = [
-  {
-    title: 'Lessico Trentino',
-    description: 'Università di Trento — banca dati lessicale.',
-    url: 'https://lessicotrentino.lett.unitn.it/fmi/webd/Lemma?homeurl=https://www.unitn.it/',
-    logo: '/logos/lessico-trentino.png',
-  },
-  {
-    title: 'Alpilink',
-    description: 'Progetto sulle lingue minoritarie alpine.',
-    url: 'https://alpilink.it/progetto/',
-    logo: '/logos/alpilink.png',
-  },
-  {
-    title: 'Diaolin',
-    description: 'Risorse linguistiche del trentino.',
-    url: 'https://www.diaolin.com/wordpress/?page_id=131',
-    logo: '/logos/diaolin.png',
-  },
-  {
-    title: 'Dialet Dictionary',
-    description: 'Profilo Instagram dedicato ai dialetti.',
-    url: 'https://www.instagram.com/dialet.dictionary/?hl=it',
-    logo: '/logos/dialet-dictionary.png',
-  },
-  {
-    title: 'Museo San Michele',
-    description: 'Usi e Costumi della Gente Trentina.',
-    url: 'https://www.museosanmichele.it',
-    logo: '/logos/museo-san-michele.png',
-  },
-];
-
-function getDomain(url: string) {
-  try {
-    return new URL(url).hostname.replace(/^www\./, '');
-  } catch {
-    return url;
-  }
-}
 
 export default function Progetto() {
-  const location = useLocation();
-  const creditiRef = useRef<HTMLElement | null>(null);
-  const [highlight, setHighlight] = useState<string | null>(null);
-
-  useEffect(() => {
-    const params = new URLSearchParams(location.search);
-    const section = params.get('section') ?? location.hash.replace('#', '');
-    if (!section) return;
-
-    const target = section === 'crediti' ? creditiRef.current : null;
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      setHighlight(section);
-      const t = setTimeout(() => setHighlight(null), 2500);
-      return () => clearTimeout(t);
-    }
-  }, [location]);
+  usePageMetadata(
+    'Il progetto | e-Trentin',
+    'Scopri il progetto, i criteri di ricerca e le abbreviazioni del dizionario e-Trentin.',
+    '/progetto'
+  );
 
   return (
     <Layout>
@@ -114,7 +61,8 @@ export default function Progetto() {
           <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
             Il progetto <strong>e-Trentin</strong> rende consultabile online il dizionario del
             dialetto di Trento con un'interfaccia semplice e accessibile. Pensato per studenti,
-            ricercatori e curiosi, permette di esplorare il lessico locale in modo bidirezionale
+            ricercatori e curiosi desiderosi di conoscere il dialetto di Trento, permette di
+            esplorare il lessico locale in modo bidirezionale
             (dialetto ↔ italiano), con filtri grammaticali, ricerca per lettera e una raccolta
             sempre crescente di lemmi. L'obiettivo è preservare e diffondere la ricchezza
             linguistica del territorio trentino, valorizzandone la storia culturale.
@@ -122,22 +70,33 @@ export default function Progetto() {
         </article>
       </section>
 
-      {/* Secondary sections grid */}
       <section className="container pb-8">
         <div className="grid gap-6 md:grid-cols-2">
-          {secondarySections.map((section, index) => (
-            <article
-              key={section.title}
-              className="card-elevated rounded-2xl border border-border p-6 animate-fade-in"
-              style={{ animationDelay: `${index * 0.08}s` }}
-            >
+          <article className="card-elevated rounded-2xl border border-border p-6">
               <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary text-primary-foreground mb-4">
-                <section.icon className="h-5 w-5" />
+                <Search className="h-5 w-5" />
               </div>
-              <h2 className="font-display text-xl font-semibold mb-2">{section.title}</h2>
-              <p className="text-sm text-muted-foreground">{section.description}</p>
-            </article>
-          ))}
+              <h2 className="font-display text-xl font-semibold mb-2">Indicazioni per la ricerca</h2>
+              <p className="text-sm text-muted-foreground">
+                La ricerca supporta modalità bidirezionale (dialetto/italiano), filtri grammaticali e
+                consultazione per lettera. Gli accenti non sono necessari; gli apostrofi sono supportati.
+              </p>
+          </article>
+
+          <article className="card-elevated rounded-2xl border border-border p-6">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary text-primary-foreground mb-4">
+              <Info className="h-5 w-5" />
+            </div>
+            <h2 className="font-display text-xl font-semibold mb-4">Abbreviazioni</h2>
+            <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+              {abbreviations.map(([short, full]) => (
+                <div key={short} className="contents">
+                  <dt className="font-medium">{short}</dt>
+                  <dd className="text-muted-foreground">{full}</dd>
+                </div>
+              ))}
+            </dl>
+          </article>
         </div>
       </section>
 
@@ -182,44 +141,10 @@ export default function Progetto() {
       </section>
 
 
-      {/* Sources Section with previews */}
-      <section
-        id="crediti"
-        ref={creditiRef}
-        className={`container py-12 border-t border-border transition-all duration-500 ${
-          highlight === 'crediti' ? 'ring-4 ring-primary/40 rounded-3xl' : ''
-        }`}
-      >
-        <div className="flex items-center gap-3 mb-6">
-          <Award className="h-6 w-6 text-primary" />
-          <h2 className="font-display text-2xl md:text-3xl font-bold">Fonti</h2>
-        </div>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {sources.map((source) => (
-            <a
-              key={source.url}
-              href={source.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="card-elevated rounded-2xl border border-border overflow-hidden hover:shadow-lg transition-shadow group flex flex-col"
-            >
-              <div className="aspect-video w-full bg-muted overflow-hidden relative flex items-center justify-center p-4">
-                <img
-                  src={source.logo}
-                  alt={`Logo ${source.title}`}
-                  className="h-16 w-16 object-contain group-hover:scale-110 transition-transform"
-                />
-              </div>
-              <div className="p-4 flex-1 flex flex-col">
-                <div className="flex items-center justify-between mb-1">
-                  <h3 className="font-display font-semibold">{source.title}</h3>
-                  <ExternalLink className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
-                </div>
-                <p className="text-sm text-muted-foreground">{source.description}</p>
-                <p className="text-xs text-muted-foreground mt-2">{getDomain(source.url)}</p>
-              </div>
-            </a>
-          ))}
+      <section className="container pb-12">
+        <div className="flex flex-wrap justify-center gap-3">
+          <Link to="/fonti"><Button variant="outline">Consulta le fonti</Button></Link>
+          <Link to="/link"><Button variant="outline">Link utili</Button></Link>
         </div>
       </section>
     </Layout>

@@ -117,7 +117,7 @@ export default function Index() {
         <div className="container relative">
           <div className="max-w-3xl mx-auto text-center mb-8 animate-fade-in">
             <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-              <span>Dizionario</span>
+              <span className="text-gradient">Dizionario</span>
               <br />
               <span className="text-foreground tracking-tight">e-Trentin</span>
             </h1>

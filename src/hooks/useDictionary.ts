@@ -68,7 +68,7 @@ export function useDictionary() {
 
   const categories: GrammarCategory[] = useMemo(() => [...new Set(entries.map(e => e.category))], [entries]);
   const availableLetters = useMemo(
-    () => getAvailableSearchLetters(entries.flatMap(entry => [entry.dialectWord, entry.italianWord])),
+    () => getAvailableSearchLetters(entries.map(entry => entry.dialectWord)),
     [entries]
   );
 

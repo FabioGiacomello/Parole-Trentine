@@ -1,6 +1,12 @@
 import { Link } from 'react-router-dom';
 import { Instagram, Mail, MonitorSmartphone, Award } from 'lucide-react';
 
+const collaborators = [
+  { src: '/Partener/Logo_3LINLAB.jpeg', alt: '3LINLAB' },
+  { src: '/Partener/BILINGUALISM%20MATTERS.jpeg', alt: 'Bilingualism Matters Trento-Verona' },
+  { src: '/Partener/images.png', alt: 'Istituto Tecnico Tecnologico Buonarroti di Trento' },
+];
+
 export function Footer() {
   return (
     <footer className="border-t border-border bg-muted/30">
@@ -70,6 +76,27 @@ export function Footer() {
             </Link>
           </div>
         </div>
+
+        <section aria-label="Partner e collaboratori" className="mt-10 border-t border-border pt-8">
+          <h2 className="text-center text-sm font-semibold text-muted-foreground">
+            Partner e collaboratori
+          </h2>
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-4">
+            {collaborators.map(collaborator => (
+              <div
+                key={collaborator.src}
+                className="flex h-20 w-28 items-center justify-center rounded-lg border border-border bg-white p-3"
+              >
+                <img
+                  src={collaborator.src}
+                  alt={collaborator.alt}
+                  loading="lazy"
+                  className="max-h-full max-w-full object-contain"
+                />
+              </div>
+            ))}
+          </div>
+        </section>
 
         <div className="mt-12 pt-6 border-t border-border text-center text-sm text-muted-foreground">
           <p>© {new Date().getFullYear()} e-Trentin. Tutti i diritti riservati.</p>

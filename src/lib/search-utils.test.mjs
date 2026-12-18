@@ -38,7 +38,8 @@ test('searches without accents and accepts apostrophe variants', () => {
 test('applies category and letter filters to dictionary entries', () => {
   const entries = [
     { dialectWord: 'abadàr', italianWord: 'osare', category: 'verbo' },
-    { dialectWord: 'abèl', italianWord: 'bello', category: 'aggettivo' },
+    { dialectWord: 'bèl', italianWord: 'bello', category: 'aggettivo' },
+    { dialectWord: 'albergo', italianWord: 'casa', category: 'sostantivo' },
   ];
 
   assert.deepEqual(
@@ -51,11 +52,32 @@ test('applies category and letter filters to dictionary entries', () => {
     [entries[0]]
   );
   assert.deepEqual(
-    searchDictionaryEntries(entries, 'b', { searchDirection: 'both' }, true),
+    searchDictionaryEntries(entries, 'b', { searchDirection: 'italian-to-dialect' }, true),
     [entries[1]]
   );
   assert.deepEqual(
     searchDictionaryEntries(entries, 'el', { searchDirection: 'both' }, true),
     []
+  );
+  assert.deepEqual(
+    searchDictionaryEntries(entries, 'c', { searchDirection: 'both' }, true),
+    []
+  );
+  assert.deepEqual(
+    searchDictionaryEntries(entries, 'c', { searchDirection: 'italian-to-dialect' }, true),
+    []
+  );
+});
+
+test('letter filter returns dialect words beginning with the selected letter only', () => {
+  const entries = [
+    { dialectWord: 'cagnina', italianWord: 'cagnolina', category: 'sostantivo' },
+    { dialectWord: 'casa', italianWord: 'dimora', category: 'sostantivo' },
+    { dialectWord: 'albergo', italianWord: 'casa', category: 'sostantivo' },
+  ];
+
+  assert.deepEqual(
+    searchDictionaryEntries(entries, 'c', { searchDirection: 'both' }, true),
+    entries.slice(0, 2)
   );
 });

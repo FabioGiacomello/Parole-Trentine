@@ -56,12 +56,12 @@ export function SearchBar({ onSearch, categories, availableLetters, isLarge = fa
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    onSearch(query, filters);
+    onSearch(query, filters, Boolean(selectedLetter));
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter') {
-      onSearch(query, filters);
+      onSearch(query, filters, Boolean(selectedLetter));
     }
   };
 
